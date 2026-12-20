@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "numguard"
+version = "0.2.0"
+description = "Sub-2ms deterministic numeric, unit & arithmetic grounding verifier for AI agents and RAG pipelines. Zero LLM calls, zero dependencies, SARIF & MCP ready."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Md Rashid Equbal", email = "metopq@users.noreply.github.com"}
+]
+keywords = [
+    "ai", "llm", "hallucination", "guardrails", "rag", "agents",
+    "mcp", "sarif", "verification", "fintech", "healthcare", "enterprise-ai", "grounding"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Intended Audience :: Healthcare Industry",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Security",
+]
+dependencies = []
+
+[project.scripts]
+numguard = "numguard.cli:main"
+numguard-mcp = "numguard.mcp_server:main"
+
+[project.urls]
+Homepage = "https://github.com/metopq/numguard"
+Repository = "https://github.com/metopq/numguard"
+Issues = "https://github.com/metopq/numguard/issues"
+
+[tool.setuptools.packages.find]
+include = ["numguard*"]
+
+[tool.setuptools.package-data]
+numguard = ["data/*.json"]

@@ -1,0 +1,23 @@
+name: "NumGuard Numeric Grounding Check"
+description: "Deterministically verify AI/LLM outputs for numeric hallucinations, unit swaps, and broken math in CI/CD."
+inputs:
+  source:
+    description: "Path to source file or ground-truth text"
+    required: true
+  output:
+    description: "Path to AI-generated output file or text"
+    required: true
+  tolerance:
+    description: "Relative rounding tolerance (default: 0.01)"
+    required: false
+    default: "0.01"
+runs:
+  using: "composite"
+  steps:
+    - name: Run NumGuard
+      shell: bash
+      run: |
+        python3 -m numguard.cli check \
+          --source "${{ inputs.source }}" \
+          --output "${{ inputs.output }}" \
+          --tolerance "${{ inputs.tolerance }}"
